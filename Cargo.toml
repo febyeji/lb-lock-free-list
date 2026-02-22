@@ -1,0 +1,20 @@
+[package]
+name = "ordering-test"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.8.0"
+clap = { version = "4.5.4", features = ["derive", "string"] }
+cfg-if = "1.0.0"
+mimalloc = "0.1.43"
+bitflags = "2.5"
+
+[features]
+barrier = []
+sc = []
+release-stores = []
+cas-acquire = []  # Upgrades CAS failure: Relaxed → Acquire
+# Deprecated: use release-stores + cas-acquire instead
+upgrade-relaxed = ["release-stores", "cas-acquire"]
+cas-stats = []
